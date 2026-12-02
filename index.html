@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0f16">
+  <title>Top4ik Control</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true"><span>T</span></div>
+      <div class="brand-copy">
+        <div class="brand-name">TOP4IK <span>CONTROL</span></div>
+        <div class="brand-subtitle">ПАНЕЛЬ УПРАВЛЕНИЯ БОТОМ</div>
+      </div>
+      <div class="version-chip">v1.0</div>
+    </header>
+
+    <main>
+      <section id="homePage" class="page active" aria-labelledby="homeTitle">
+        <div class="hero-card">
+          <div class="hero-topline">
+            <span class="eyebrow">ТВОЙ ИГРОВОЙ НАПАРНИК</span>
+            <span class="connection-state"><i></i> НЕ ПОДКЛЮЧЁН</span>
+          </div>
+          <div class="hero-main">
+            <div>
+              <h1 id="homeTitle">Top4ik</h1>
+              <p class="hero-description">Командуй напарником и настраивай его поведение.</p>
+            </div>
+            <div class="bot-avatar" aria-hidden="true">
+              <svg viewBox="0 0 100 100" role="img">
+                <path d="M50 9v10M44 9h12" class="avatar-line"/>
+                <path d="M25 34Q25 24 36 24h28q11 0 11 10v34q0 9-11 9H36q-11 0-11-9z" class="avatar-shell"/>
+                <path d="M32 43q0-7 8-7h20q8 0 8 7v12q0 7-8 7H40q-8 0-8-7z" class="avatar-screen"/>
+                <path d="M40 49h5m10 0h5" class="avatar-eye"/>
+                <path d="M39 70h22M18 47h7m52 0h7" class="avatar-line"/>
+              </svg>
+            </div>
+          </div>
+          <div class="hero-footer">
+            <div><span class="meta-label">РЕЖИМ</span><strong id="homeDifficulty">Normal</strong></div>
+            <div><span class="meta-label">ПОСЛЕДНЯЯ КОМАНДА</span><strong id="lastCommand">Нет команд</strong></div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div><span class="eyebrow">УПРАВЛЕНИЕ</span><h2>Что делать Top4ik?</h2></div>
+          <span class="section-count">01 / 02</span>
+        </div>
+
+        <div class="command-grid" id="commandGrid">
+          <button class="command-card selected" data-command="follow" type="button">
+            <span class="command-icon">↗</span><span class="command-title">Иди за мной</span><span class="command-hint">Держись рядом</span>
+          </button>
+          <button class="command-card" data-command="independent" type="button">
+            <span class="command-icon">⌁</span><span class="command-title">Самостоятельно</span><span class="command-hint">Выбирай сам</span>
+          </button>
+          <button class="command-card" data-command="siteA" type="button">
+            <span class="command-icon point-icon">A</span><span class="command-title">На точку A</span><span class="command-hint">Направляйся на A</span>
+          </button>
+          <button class="command-card" data-command="siteB" type="button">
+            <span class="command-icon point-icon">B</span><span class="command-title">На точку B</span><span class="command-hint">Направляйся на B</span>
+          </button>
+          <button class="command-card" data-command="guard" type="button">
+            <span class="command-icon">⌖</span><span class="command-title">Охраняй позицию</span><span class="command-hint">Оставайся на месте</span>
+          </button>
+          <button class="command-card" data-command="search" type="button">
+            <span class="command-icon">◎</span><span class="command-title">Ищи противников</span><span class="command-hint">Патрулируй карту</span>
+          </button>
+        </div>
+
+        <div class="custom-command panel">
+          <div class="panel-heading"><div><span class="eyebrow">СВОЯ КОМАНДА</span><h3>Напиши, что сделать</h3></div><span class="small-icon">⌘</span></div>
+          <div class="custom-row">
+            <input id="customCommand" type="text" maxlength="160" autocomplete="off" placeholder="Например: держись рядом и прикрывай..." aria-label="Своя команда">
+            <button id="sendCustom" class="send-button" type="button" aria-label="Сохранить команду">➜</button>
+          </div>
+          <p class="helper-text">Команда будет разобрана локальным модулем поведения и записана в журнал.</p>
+        </div>
+
+        <div class="panel log-panel">
+          <div class="panel-heading"><div><span class="eyebrow">ИСТОРИЯ</span><h3>Последние команды</h3></div><button id="clearLog" class="text-button" type="button">Очистить</button></div>
+          <div id="commandLog" class="log-list"><div class="empty-state">Пока команд нет. Выбери действие выше.</div></div>
+        </div>
+
+        <div class="notice-card">
+          <span class="notice-icon">i</span>
+          <p><strong>Игровое подключение ещё не настроено.</strong> Приложение уже сохраняет настройки и команды на телефоне, но пока не может подключаться к аккаунту или управлять матчем Standoff 2.</p>
+        </div>
+      </section>
+
+      <section id="settingsPage" class="page" aria-labelledby="settingsTitle" hidden>
+        <div class="page-title-row">
+          <div><span class="eyebrow">ПАРАМЕТРЫ НАПАРНИКА</span><h1 id="settingsTitle">Настройки бота</h1><p>Измени характер и предпочтения Top4ik.</p></div>
+          <div class="settings-emblem">⚙</div>
+        </div>
+
+        <div class="panel settings-panel">
+          <label class="field-label" for="botName">Имя бота</label>
+          <input class="text-input" id="botName" type="text" maxlength="20" value="Top4ik">
+          <div class="field-divider"></div>
+
+          <label class="field-label" for="difficulty">Сложность</label>
+          <select class="select-input" id="difficulty">
+            <option value="easy">Easy — спокойный</option>
+            <option value="normal">Normal — сбалансированный</option>
+            <option value="hard">Hard — решительный</option>
+          </select>
+          <p class="field-help">Настройка профиля поведения. В игре пока не применяется.</p>
+          <div class="field-divider"></div>
+
+          <div class="range-heading"><label class="field-label" for="reaction">Скорость реакции</label><strong id="reactionValue">65%</strong></div>
+          <input id="reaction" class="range-input" type="range" min="10" max="100" value="65">
+          <div class="range-ends"><span>Медленнее</span><span>Быстрее</span></div>
+          <div class="field-divider"></div>
+
+          <div class="range-heading"><label class="field-label" for="autonomy">Самостоятельность</label><strong id="autonomyValue">60%</strong></div>
+          <input id="autonomy" class="range-input" type="range" min="0" max="100" value="60">
+          <div class="range-ends"><span>Слушаться команд</span><span>Решать самому</span></div>
+          <div class="field-divider"></div>
+
+          <label class="switch-row" for="stayClose"><span><strong>Держаться рядом</strong><small>Предпочитать не отходить далеко от игрока</small></span><input id="stayClose" type="checkbox" checked><i class="switch"></i></label>
+          <div class="field-divider"></div>
+          <label class="switch-row" for="autoAccept"><span><strong>Автопринятие приглашений</strong><small>Сохранить это предпочтение для будущего подключения</small></span><input id="autoAccept" type="checkbox"><i class="switch"></i></label>
+        </div>
+
+        <div class="settings-save-row">
+          <span id="saveStatus" class="save-status">Изменения сохраняются автоматически</span>
+          <button id="resetSettings" class="reset-button" type="button">Сбросить</button>
+        </div>
+        <div class="notice-card">
+          <span class="notice-icon">i</span>
+          <p>Параметры хранятся локально на этом устройстве. Автопринятие приглашений станет рабочей функцией только после появления разрешённого способа связи с игровым клиентом.</p>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Основная навигация">
+      <button class="nav-button active" data-page="home" type="button"><span>⌂</span><small>Главная</small></button>
+      <button class="nav-button" data-page="settings" type="button"><span>⚙</span><small>Настройки</small></button>
+    </nav>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="js/ai.js"></script>
+  <script src="js/bot.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
